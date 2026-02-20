@@ -1,0 +1,113 @@
+!!key dx=[0.5],to_c=[1000.0]
+
+&real
+/
+
+&realcv
+/
+
+&esorem
+  emflag = 0
+/
+
+&jobcon
+  jobnum = 0,1
+  nstep  = 150000
+/
+
+&digcon
+  hdfdigstart = 0,
+  hdfdigend = -2,
+  intfoc   = 500,
+  ifdiag   = 1000,
+  ijdiag   = 1000,
+  daverg   = 1,
+  ipahdf(1)= 0,
+  ipadig(1)= 1024,
+  ipahdf(2)= 0,
+  ipadig(2)= 1024,
+  ipaxyz   = 0,0,0,0,0,0, 0,0,0,0,0,0,
+  ifxyz    = 1,1,1,1,1,1,1,
+  ijxyz    = 1,1,1
+/
+
+&plasma
+  wp(1)    =  9.408943d-1,
+  wp(2)    =  2.195776d-2,
+  wc       = -0.0d0,
+  cv       =  1000.0d0,
+  phiz     =  0.0d0,
+  phixy    =  0.0d0
+/
+
+&tmgrid
+  dt       = 0.01d0,
+  nx       = 256,
+  ny       = 1,
+  nz       = 63,
+/
+
+&system
+  nspec    = 2,
+  ionchg   = 0,
+  nfbnd    = 2,0,0,
+  npbnd    = 2,0,0, 2,0,0,
+  nflag_ecrct = 1,
+  mtd_vbnd = 2,0,0
+/
+
+&intp
+  qm(1)    = -1.0d0,
+  qm(2)    = 5.446208d-4,
+  npin(1)  = 1612800,
+  npin(2)  = 1612800,
+  path(1)  = 5.043845d0,
+  peth(1)  = 5.043845d0,
+  vdri(1)  = 3.535779d-1,
+  vdthz(1) = 90.0d0,
+  vdthxy(1)= 0.0d0,
+  path(2)  = 3.264654d-2,
+  peth(2)  = 3.264654d-2,
+  vdri(2)  = 3.535779d-1,
+  vdthz(2) = 90.0d0,
+  vdthxy(2)= 0.0d0
+/
+
+&inp
+  inpf(1)     = 1,
+  inpb(1)     = 1,
+  injct(1)    = 1,
+  npr(1)      = 524288,
+  inpf(2)     = 1,
+  inpb(2)     = 1,
+  injct(2)    = 1,
+  npr(2)      = 524288,
+/
+
+&ptcond
+/
+
+&testch
+  ntch = 1
+  rtch(1,1) = 128.0d0
+  rtch(2,1) = 0.5d0
+  rtch(3,1) = 31.0d0
+  qtch(1) = -3.541128d2
+  rcutoff(1) = 0.1
+/
+
+&scrnt
+/
+
+&emissn
+/
+
+&dipole
+/
+
+&mpi
+  nodes        = 16,1,7
+/
+
+&verbose
+/
